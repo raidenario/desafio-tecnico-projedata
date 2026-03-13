@@ -8,6 +8,7 @@ import com.projedata.repository.ProductRepository;
 import com.projedata.repository.RawMaterialRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.*;
@@ -22,6 +23,7 @@ public class ProductionService {
     @Inject
     RawMaterialRepository rawMaterialRepository;
 
+    @Transactional
     public ProductionSuggestionDTO.Response calculateProductionSuggestions() {
 
         List<Product> products = productRepository.findAllOrderByValueDesc();

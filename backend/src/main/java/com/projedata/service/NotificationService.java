@@ -7,6 +7,7 @@ import com.projedata.repository.ProductRawMaterialRepository;
 import com.projedata.repository.RawMaterialRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +22,7 @@ public class NotificationService {
     @Inject
     ProductRawMaterialRepository productRawMaterialRepository;
 
+    @Transactional
     public List<NotificationDTO.LowStockResponse> getLowStockNotifications() {
         BigDecimal WARNING_THRESHOLD = new BigDecimal("50.0000");
         List<NotificationDTO.LowStockResponse> notifications = new ArrayList<>();

@@ -11,19 +11,18 @@ echo ""
 create_material() {
     local name=$1
     local qty=$2
-    echo -n "  Criando matéria-prima: $name ($qty)... "
     local response
     response=$(curl -s -w "\n%{http_code}" -X POST "$BASE_URL/api/raw-materials" \
         -H "Content-Type: application/json" \
         -d "{\"name\": \"$name\", \"stockQuantity\": $qty}")
     local code=$(echo "$response" | tail -1)
-    local body=$(echo "$response" | head -1)
+    local body=$(echo "$response" | sed '$d')
     if [ "$code" -ge 200 ] && [ "$code" -lt 300 ]; then
         local id=$(echo "$body" | grep -o '"id":[0-9]*' | head -1 | cut -d: -f2)
-        echo "OK (ID: $id)"
+        echo "  Criando matéria-prima: $name ($qty)... OK (ID: $id)" >&2
         echo "$id"
     else
-        echo "ERRO ($code)"
+        echo "  Criando matéria-prima: $name ($qty)... ERRO ($code)" >&2
         echo ""
     fi
 }
@@ -31,19 +30,18 @@ create_material() {
 create_product() {
     local name=$1
     local value=$2
-    echo -n "  Criando produto: $name (R$ $value)... "
     local response
     response=$(curl -s -w "\n%{http_code}" -X POST "$BASE_URL/api/products" \
         -H "Content-Type: application/json" \
         -d "{\"name\": \"$name\", \"value\": $value, \"rawMaterials\": []}")
     local code=$(echo "$response" | tail -1)
-    local body=$(echo "$response" | head -1)
+    local body=$(echo "$response" | sed '$d')
     if [ "$code" -ge 200 ] && [ "$code" -lt 300 ]; then
         local id=$(echo "$body" | grep -o '"id":[0-9]*' | head -1 | cut -d: -f2)
-        echo "OK (ID: $id)"
+        echo "  Criando produto: $name (R$ $value)... OK (ID: $id)" >&2
         echo "$id"
     else
-        echo "ERRO ($code)"
+        echo "  Criando produto: $name (R$ $value)... ERRO ($code)" >&2
         echo ""
     fi
 }
